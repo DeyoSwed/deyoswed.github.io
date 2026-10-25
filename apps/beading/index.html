@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#E9EDF2; --surface:#FFFFFF; --ink:#1A2130; --muted:#5A6474; --line:#CBD3DD;
-  --accent:#2445C8; --accent-ink:#FFFFFF; --board:#F4F6F9; --peg:#D5DCE5; --plate-line:#2445C8;
+  --accent:#2445C8; --accent-ink:#FFFFFF; --board:#F4F6F9; --peg:#D5DCE5; --plate-line:#2445C8; --guide:#D8336B;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#12161D; --surface:#1B212B; --ink:#E8ECF2; --muted:#9AA5B5; --line:#2C3542;
-    --accent:#7D96FF; --accent-ink:#0D1220; --board:#232A35; --peg:#323B48; --plate-line:#7D96FF;
+    --accent:#7D96FF; --accent-ink:#0D1220; --board:#232A35; --peg:#323B48; --plate-line:#7D96FF; --guide:#FF6F9C;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#12161D; --surface:#1B212B; --ink:#E8ECF2; --muted:#9AA5B5; --line:#2C3542;
-  --accent:#7D96FF; --accent-ink:#0D1220; --board:#232A35; --peg:#323B48; --plate-line:#7D96FF;
+  --accent:#7D96FF; --accent-ink:#0D1220; --board:#232A35; --peg:#323B48; --plate-line:#7D96FF; --guide:#FF6F9C;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -84,8 +84,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,.drop:focus-visibl
 .legend .count{margin-left:auto;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:4px;max-height:180px;overflow:auto;padding:2px}
 .chip{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid transparent;position:relative}
-.chip[aria-pressed="false"]{opacity:.22}
-.chip[aria-pressed="true"]{border-color:var(--ink)}
+.chip.unused{opacity:.38;filter:saturate(.35)}
+.chip[aria-pressed="true"]:not(.unused){border-color:var(--ink)}
+.chip[aria-pressed="false"]{opacity:.18;filter:grayscale(1)}
+.chip[aria-pressed="false"]::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);transform:rotate(45deg)}
+.chipkey{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.chipkey span{display:inline-flex;align-items:center;gap:4px}
+.chipkey i{width:12px;height:12px;border-radius:50%;background:var(--muted);display:inline-block}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .note{font-size:.85rem;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -99,6 +104,10 @@ dialog#cropDlg::backdrop{background:rgba(10,14,22,.55)}
 .cropstage{display:flex;justify-content:center;background:var(--board);border-radius:10px;overflow:hidden}
 #cropCv{touch-action:none;display:block;cursor:crosshair}
 #cropCv:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.wandbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.wandbar #wandBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.wandbar button:disabled{opacity:.45;cursor:default}
+#wandHint{margin-top:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -144,6 +153,16 @@ dialog#cropDlg::backdrop{background:rgba(10,14,22,.55)}
           <div class="stepper"><span>Plates down</span><div><button data-step="py:-1" aria-label="Fewer plates down">−</button><b id="pyv">2</b><button data-step="py:1" aria-label="More plates down">+</button></div></div>
         </div>
         <button id="matchShape">Match the picture’s shape</button>
+        <label class="row">Guide lines
+          <select id="guides" style="width:auto">
+            <option value="cross">Centre cross</option>
+            <option value="5">Every 5 pegs</option>
+            <option value="10">Every 10 pegs</option>
+            <option value="5cross">Every 5 + centre cross</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <p class="hint">Match the lines printed on your plates, so the pattern lines up with the tray while you build.</p>
       </div>
 
       <div class="group">
@@ -158,6 +177,7 @@ dialog#cropDlg::backdrop{background:rgba(10,14,22,.55)}
         <input type="range" id="sat" min="-50" max="80" value="0">
         <div class="section-head"><h3>Colours you have</h3><button id="allc" style="min-height:34px;padding:4px 10px">Use all</button></div>
         <p class="hint">Tap a colour to leave it out of the pattern.</p>
+        <div class="chipkey" aria-hidden="true"><span><i style="box-shadow:0 0 0 2px var(--ink)"></i>In the pattern</span><span><i style="opacity:.38"></i>Not used</span><span><i style="opacity:.18"></i>Turned off</span></div>
         <div class="chips" id="chips"></div>
       </div>
     </aside>
@@ -178,11 +198,19 @@ dialog#cropDlg::backdrop{background:rgba(10,14,22,.55)}
           </div>
         </div>
         <div class="stats" id="stats" aria-live="polite"></div>
+        <div class="wandbar">
+          <button id="wandBtn" aria-pressed="false">🪄 Magic wand</button>
+          <button id="bgBtn">Erase background</button>
+          <button id="undoErase" disabled>Undo</button>
+          <button id="restoreErase" disabled>Restore all</button>
+          <label class="row" id="tolRow" hidden>Similarity <input type="range" id="tol" min="2" max="45" value="14" style="width:140px"><span id="tolv">14</span></label>
+        </div>
+        <p class="hint" id="wandHint" hidden>Tap an area of the pattern to erase it and everything connected in a similar colour. The slider changes how similar — it adjusts your last erase too.</p>
         <div id="plateBar" hidden style="margin:12px 0 4px">
           <p class="hint" style="margin-bottom:6px">Pick a plate. Numbers on the beads are colour codes; plates count from the top left.</p>
           <div class="platepick" id="platepick"></div>
         </div>
-        <div class="stage" id="stage" style="margin-top:12px"><canvas id="view"></canvas></div>
+        <div class="stage" id="stage" style="margin-top:12px"><canvas id="view" role="img" aria-label="Bead pattern"></canvas></div>
         <div class="btns" id="saveBtns" style="margin-top:12px" hidden>
           <button class="primary" id="savePng">Save pattern as image</button>
           <button id="savePlate" hidden>Save this plate</button>
@@ -238,8 +266,8 @@ const PERLER = [
  ["P92","Dark grey","#4D5156"],["P96","Cranapple","#801F35"],["P97","Prickly pear","#BED452"],["P98","Sand","#E4CC9E"]
 ];
 const STANDARDS = {
-  "hama-midi":{label:"Hama Midi — 5 mm",pegs:[29,29],pitch:5,pal:"hama",note:"The common Swedish/Danish bead. Large square plate is 29 × 29 pegs."},
-  "panduro":{label:"Panduro / Creativ Company medium — 5 mm",pegs:[29,29],pitch:5,pal:"hama",note:"Medium 5 mm beads fit Hama Midi plates; colours matched to the Hama range. Adjust pegs if your plate is different."},
+  "hama-midi":{label:"Hama Midi — 5 mm",pegs:[30,30],pitch:5,pal:"hama",note:"The common Swedish/Danish bead. Square plate set to 30 × 30 pegs — change it if yours differ."},
+  "panduro":{label:"Panduro / Creativ Company medium — 5 mm",pegs:[30,30],pitch:5,pal:"hama",note:"Medium 5 mm beads fit Hama Midi plates; colours matched to the Hama range. Adjust pegs if your plate is different."},
   "perler":{label:"Perler — 5 mm",pegs:[29,29],pitch:5,pal:"perler",note:"US brand. Large square pegboard is 29 × 29."},
   "hama-mini":{label:"Hama Mini — 2.5 mm",pegs:[48,48],pitch:2.5,pal:"hama",note:"Half-size beads for fine detail. Check the peg count on your own plate and adjust."},
   "hama-maxi":{label:"Hama Maxi — 10 mm",pegs:[16,16],pitch:10,pal:"hama",note:"Big beads for small hands. Check the peg count on your own plate and adjust."},
@@ -267,7 +295,7 @@ function dE(a,b){
 function lum(rgb){return 0.2126*lin(rgb[0])+0.7152*lin(rgb[1])+0.0722*lin(rgb[2])}
 
 // ---------- State ----------
-const S = {crop:null,cropLock:true,std:"hama-midi",pegW:29,pegH:29,pitch:5,px:2,py:2,fit:"cover",maxc:16,dither:false,clean:true,con:0,sat:0,
+const S = {crop:null,cropLock:true,std:"hama-midi",guides:"cross",pegW:30,pegH:30,erase:[],wand:false,tol:14,pitch:5,px:2,py:2,fit:"cover",maxc:16,dither:false,clean:true,con:0,sat:0,
   disabled:{hama:new Set(),perler:new Set()},view:"all",look:"bead",plate:0,src:null,grid:null,W:0,H:0,used:[],srcSmall:null};
 const $=id=>document.getElementById(id);
 const toast=(m)=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("show"),2600)};
@@ -286,10 +314,11 @@ function sampleImage(){
 
 // ---------- Loading pictures ----------
 function loadFile(file){
-  if(!file||!file.type.startsWith("image/")){toast("That file isn’t a picture. Choose a JPG, PNG, HEIC or WebP.");return}
+  if(!file)return;
+  if(file.type&&!file.type.startsWith("image/")){toast("That file isn’t a picture. Choose a JPG, PNG, HEIC or WebP.");return}
   const url=URL.createObjectURL(file); const img=new Image();
-  img.onload=()=>{S.src=img;S.crop=null;syncCropUi();drawThumb();generate();};
-  img.onerror=()=>toast("This picture format can’t be opened here. Try saving it as JPG or PNG.");
+  img.onload=()=>{URL.revokeObjectURL(url);S.src=img;S.crop=null;clearErase();syncCropUi();drawThumb();generate();};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("This picture format can’t be opened here. Try saving it as JPG or PNG.")};
   img.src=url;
 }
 function drawThumb(){
@@ -315,6 +344,7 @@ function sampleSource(W,H){
   else{if(ir>tr){dh=c.width/ir;dy=(c.height-dh)/2}else{dw=c.height*ir;dx=(c.width-dw)/2}}
   const kx=dw/rw,ky=dh/rh;
   x.save();x.beginPath();x.rect(dx,dy,dw,dh);x.clip();x.drawImage(S.src,dx-rx*kx,dy-ry*ky,iw*kx,ih*ky);x.restore();
+  S.map={rx,ry,kx,ky,dx,dy,K,W,H,iw,ih};
   const d=x.getImageData(0,0,c.width,c.height).data;
   const out=new Float32Array(W*H*4);
   for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){
@@ -360,8 +390,11 @@ function generate(){
   if(S.crop&&S.cropLock){S.crop=normCrop(lockRect(cropPx()));drawThumb();syncCropUi()}
   let pal=activePalette();
   if(pal.length<2){toast("Keep at least two colours switched on.");return}
-  const px=sampleSource(W,H); S.srcSmall=px;
+  let px=sampleSource(W,H);
   let grid=quantize(px,W,H,pal,false);
+  // Erase first, so erased beads don't use up the colour limit or bleed into dithering
+  if(S.erase.length){const mask=eraseMask(grid,px,W,H);px=Float32Array.from(px);for(let i=0;i<W*H;i++)if(mask[i]){px[i*4+3]=0;grid[i]=-1}}
+  S.srcSmall=px;
   if(pal.length>S.maxc){
     const counts=new Array(pal.length).fill(0);for(const v of grid)if(v>=0)counts[v]++;
     const keep=counts.map((c,i)=>[c,i]).sort((a,b)=>b[0]-a[0]).slice(0,S.maxc).filter(k=>k[0]>0).map(k=>k[1]);
@@ -377,6 +410,60 @@ function generate(){
   S.grid=grid;S.used=used;
   if(S.plate>=S.px*S.py)S.plate=0;
   render();
+}
+
+// ---------- Magic wand ----------
+// Each erase is stored as a point relative to the frame plus a tolerance, and replayed on every rebuild,
+// so it survives changes to plates, colours and adjustments.
+// Points are stored in picture pixels, so they stay put when the crop, framing or plates change.
+function cellToImg(gx,gy){const m=S.map;return[m.rx+((gx+0.5)*m.K-m.dx)/m.kx,m.ry+((gy+0.5)*m.K-m.dy)/m.ky]}
+function imgToCell(ix,iy){const m=S.map;return[Math.floor((m.dx+(ix-m.rx)*m.kx)/m.K),Math.floor((m.dy+(iy-m.ry)*m.ky)/m.K)]}
+function eraseSeeds(e,px,W,H){
+  const solid=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&px[(y*W+x)*4+3]>=0.5;
+  if(!e.bg){const[x,y]=imgToCell(e.ix,e.iy);return solid(x,y)?[y*W+x]:[]}
+  // background: start from the picture's own four corners (they may sit inside the grid when the frame has space around it)
+  const{iw,ih}=S.map,out=[];
+  for(const[cx,cy,sx,sy]of[[0,0,1,1],[iw,0,-1,1],[0,ih,1,-1],[iw,ih,-1,-1]]){
+    let[x,y]=imgToCell(cx,cy);x=clamp(x,0,W-1);y=clamp(y,0,H-1);
+    for(let k=0;k<4&&!solid(x,y);k++){x+=sx;y+=sy}
+    if(solid(x,y))out.push(y*W+x);
+  }
+  return out;
+}
+function eraseMask(grid,px,W,H){
+  const mask=new Uint8Array(W*H),lab=new Float32Array(W*H*3);
+  for(let i=0;i<W*H;i++){if(px[i*4+3]<0.5)continue;const l=rgbToLab(px[i*4],px[i*4+1],px[i*4+2]);lab[i*3]=l[0];lab[i*3+1]=l[1];lab[i*3+2]=l[2]}
+  const near=(j,ref)=>{const a=lab[j*3]-ref[0];if(a*a>ref[3])return false;return dE([lab[j*3],lab[j*3+1],lab[j*3+2]],ref)<=ref[3]};
+  for(const e of S.erase)for(const s0 of eraseSeeds(e,px,W,H)){
+    if(mask[s0])continue;
+    const ref=[lab[s0*3],lab[s0*3+1],lab[s0*3+2],e.tol*e.tol],bead=grid[s0],stack=[s0],seen=new Uint8Array(W*H);seen[s0]=1;
+    while(stack.length){const i=stack.pop();mask[i]=1;const x=i%W,y=(i-x)/W;
+      for(const j of [x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1]){
+        if(j<0||seen[j]||mask[j]||px[j*4+3]<0.5)continue;seen[j]=1;
+        if(grid[j]===bead||near(j,ref))stack.push(j)}}
+  }
+  return mask;
+}
+function updateWandUi(){
+  $("wandBtn").setAttribute("aria-pressed",S.wand);$("wandHint").hidden=!S.wand;
+  $("undoErase").disabled=!S.erase.length;$("restoreErase").disabled=!S.erase.length;
+  $("tolRow").hidden=!S.erase.length&&!S.wand;
+  $("view").style.cursor=S.wand?"crosshair":S.view==="all"?"pointer":"default";
+}
+function clearErase(){S.erase=[]}
+
+// ---------- Guide lines (like the cross printed on many trays) ----------
+function guidePos(n,mode){ // positions in peg units from the plate edge
+  const out=new Set(),cross=()=>out.add(n%2?Math.floor(n/2)+0.5:n/2),every=k=>{for(let i=k;i<n;i+=k)out.add(i)};
+  if(mode==="cross")cross();else if(mode==="5")every(5);else if(mode==="10")every(10);else if(mode==="5cross"){every(5);cross()}
+  return[...out];
+}
+function drawGuides(x,ox,oy,cell,color,width){
+  const{pegW,pegH}=S,gx=guidePos(pegW,S.guides),gy=guidePos(pegH,S.guides);if(!gx.length&&!gy.length)return;
+  x.save();x.strokeStyle=color;x.lineWidth=width;x.globalAlpha=.9;x.lineCap="butt";
+  for(const g of gx){x.beginPath();x.moveTo(ox+g*cell,oy);x.lineTo(ox+g*cell,oy+pegH*cell);x.stroke()}
+  for(const g of gy){x.beginPath();x.moveTo(ox,oy+g*cell);x.lineTo(ox+pegW*cell,oy+g*cell);x.stroke()}
+  x.restore();
 }
 
 // ---------- Rendering ----------
@@ -412,24 +499,23 @@ function render(){
     const cell=Math.max(2,Math.min(22,Math.floor(avail/W*10)/10));
     const x=setupCanvas(cv,W*cell,H*cell);
     drawCells(x,0,0,W,H,cell,{ox:0,oy:0,codes:false});
+    if(cell>=3)for(let j=0;j<S.py;j++)for(let i=0;i<S.px;i++)drawGuides(x,i*pegW*cell,j*pegH*cell,cell,css("--guide"),Math.max(1,cell*0.1));
     x.strokeStyle=css("--plate-line");x.lineWidth=Math.max(1.5,cell*0.18);x.globalAlpha=.8;
     for(let i=1;i<S.px;i++){x.beginPath();x.moveTo(i*pegW*cell,0);x.lineTo(i*pegW*cell,H*cell);x.stroke()}
     for(let j=1;j<S.py;j++){x.beginPath();x.moveTo(0,j*pegH*cell);x.lineTo(W*cell,j*pegH*cell);x.stroke()}
-    x.globalAlpha=1;cv._cell=cell;
+    x.globalAlpha=1;cv._cell=cell;cv._m=0;
   }else{
     const pxI=S.plate%S.px,pyI=Math.floor(S.plate/S.px);
-    const cell=Math.max(20,Math.floor((avail-28)/pegW)); const m=24;
+    const cell=Math.max(20,Math.floor((avail-28)/pegW)); const m=24;cv._cell=cell;cv._m=m;
     const x=setupCanvas(cv,m+pegW*cell+4,m+pegH*cell+4);
     drawCells(x,pxI*pegW,pyI*pegH,pegW,pegH,cell,{ox:m,oy:m,codes:true});
     x.fillStyle=css("--surface");x.fillRect(0,0,m,cv.height);x.fillRect(0,0,cv.width,m);
     x.fillStyle=css("--muted");x.font="12px Figtree, sans-serif";x.textAlign="center";x.textBaseline="middle";
     for(let i=0;i<pegW;i++)if(i===0||(i+1)%5===0)x.fillText(i+1,m+i*cell+cell/2,m/2);
     for(let j=0;j<pegH;j++)if(j===0||(j+1)%5===0)x.fillText(j+1,m/2,m+j*cell+cell/2);
-    x.strokeStyle=css("--line");x.lineWidth=1;
-    for(let i=5;i<pegW;i+=5){x.beginPath();x.moveTo(m+i*cell,m);x.lineTo(m+i*cell,m+pegH*cell);x.stroke()}
-    for(let j=5;j<pegH;j+=5){x.beginPath();x.moveTo(m,m+j*cell);x.lineTo(m+pegW*cell,m+j*cell);x.stroke()}
+    drawGuides(x,m,m,cell,css("--guide"),2);
   }
-  renderStats();renderLegend();renderPlatePick();
+  renderStats();renderLegend();renderPlatePick();updateChips();updateWandUi();
 }
 function plateCounts(p){
   const pxI=p%S.px,pyI=Math.floor(p/S.px),c=new Array(S.used.length).fill(0);
@@ -439,6 +525,7 @@ function plateCounts(p){
 function renderStats(){
   const total=S.used.reduce((a,c)=>a+c.count,0);
   const wcm=(S.W*S.pitch/10).toFixed(1).replace(".0",""),hcm=(S.H*S.pitch/10).toFixed(1).replace(".0","");
+  $("view").setAttribute("aria-label",`Bead pattern, ${S.W} by ${S.H} beads in ${S.used.length} colours${S.view==="plate"?`, showing plate ${S.plate+1}`:""}`);
   $("stats").innerHTML=`<span><b>${S.W} × ${S.H}</b>beads</span><span><b>${S.px*S.py}</b>${S.px*S.py===1?"plate":"plates"} (${S.px} × ${S.py})</span><span><b>${wcm} × ${hcm}</b>cm finished</span><span><b>${total.toLocaleString("sv-SE")}</b>beads total</span><span><b>${S.used.length}</b>colours</span>`;
 }
 function renderLegend(){
@@ -448,13 +535,20 @@ function renderLegend(){
   $("legend").innerHTML=S.used.map((c,i)=>counts[i]?`<div class="item"><span class="sw" style="background:${c.hex}"></span><span><b>${c.code}</b> ${c.name}</span><span class="count">${counts[i].toLocaleString("sv-SE")}</span></div>`:"").join("");
 }
 function renderPlatePick(){
-  $("plateBar").hidden=S.view!=="plate";$("savePlate").hidden=S.view!=="plate";$("view").style.cursor=S.view==="all"?"pointer":"default";if(S.view!=="plate")return;
+  $("plateBar").hidden=S.view!=="plate";$("savePlate").hidden=S.view!=="plate";if(S.view!=="plate")return;
   const pp=$("platepick");pp.style.gridTemplateColumns=`repeat(${S.px},38px)`;
   pp.innerHTML=Array.from({length:S.px*S.py},(_,i)=>`<button data-plate="${i}" aria-pressed="${i===S.plate}" aria-label="Plate ${i+1}">${i+1}</button>`).join("");
 }
 function renderChips(){
   const key=STANDARDS[S.std].pal;
-  $("chips").innerHTML=PALETTES[key].map(p=>`<button class="chip" style="background:${p[2]}" data-code="${p[0]}" aria-pressed="${!S.disabled[key].has(p[0])}" title="${p[0]} ${p[1]}" aria-label="${p[0]} ${p[1]}"></button>`).join("");
+  $("chips").innerHTML=PALETTES[key].map(p=>`<button class="chip" style="background:${p[2]}" data-code="${p[0]}" data-name="${p[1]}" aria-pressed="${!S.disabled[key].has(p[0])}"></button>`).join("");
+  updateChips();
+}
+function updateChips(){ // bright = in the pattern, faded = available but unused, crossed = turned off
+  const used=new Set(S.used.map(c=>c.code));
+  document.querySelectorAll("#chips .chip").forEach(b=>{const on=b.getAttribute("aria-pressed")==="true",u=used.has(b.dataset.code);
+    b.classList.toggle("unused",on&&!u);
+    const st=!on?"turned off":u?"in the pattern":"not used";b.title=`${b.dataset.code} ${b.dataset.name} — ${st}`;b.setAttribute("aria-label",b.title)});
 }
 
 // ---------- Controls ----------
@@ -464,7 +558,7 @@ function applyStandard(){
 }
 $("standard").innerHTML=Object.entries(STANDARDS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
 $("standard").addEventListener("change",e=>{S.std=e.target.value;applyStandard();generate()});
-["pegW","pegH"].forEach(id=>$(id).addEventListener("change",e=>{const v=Math.max(4,Math.min(100,parseInt(e.target.value)||29));e.target.value=v;S[id]=v;generate()}));
+["pegW","pegH"].forEach(id=>$(id).addEventListener("change",e=>{const v=Math.max(4,Math.min(100,parseInt(e.target.value)||STANDARDS[S.std].pegs[id==="pegW"?0:1]));e.target.value=v;S[id]=v;generate()}));
 $("pitch").addEventListener("change",e=>{S.pitch=Math.max(1,parseFloat(e.target.value)||5);renderStats()});
 document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const[k,d]=b.dataset.step.split(":");S[k]=Math.max(1,Math.min(12,S[k]+ +d));$(k+"v").textContent=S[k];generate()}));
 $("matchShape").addEventListener("click",()=>{
@@ -473,6 +567,7 @@ $("matchShape").addEventListener("click",()=>{
   toast(`Set to ${S.px} × ${py} plates to match the picture.`);
 });
 $("fit").addEventListener("change",e=>{S.fit=e.target.value;generate()});
+$("guides").addEventListener("change",e=>{S.guides=e.target.value;render()});
 let deb;const later=()=>{clearTimeout(deb);deb=setTimeout(generate,120)};
 $("maxc").addEventListener("input",e=>{S.maxc=+e.target.value;$("maxcv").textContent=S.maxc;later()});
 $("con").addEventListener("input",e=>{S.con=+e.target.value;$("conv").textContent=S.con;later()});
@@ -490,10 +585,29 @@ $("lookBead").addEventListener("click",()=>setLook("bead"));
 $("lookIron").addEventListener("click",()=>setLook("iron"));
 $("lookPhoto").addEventListener("click",()=>setLook("photo"));
 $("platepick").addEventListener("click",e=>{const b=e.target.closest("[data-plate]");if(!b)return;S.plate=+b.dataset.plate;render()});
-$("view").addEventListener("click",e=>{ if(S.view!=="all")return;
-  const r=e.target.getBoundingClientRect(),cell=e.target._cell;const gx=Math.floor((e.clientX-r.left)/cell),gy=Math.floor((e.clientY-r.top)/cell);
+$("view").addEventListener("click",e=>{
+  const cv=e.target,r=cv.getBoundingClientRect(),cell=cv._cell,m=cv._m||0;
+  let gx=Math.floor((e.clientX-r.left-m)/cell),gy=Math.floor((e.clientY-r.top-m)/cell);
+  if(S.view==="plate"){if(gx<0||gy<0||gx>=S.pegW||gy>=S.pegH)return;gx+=(S.plate%S.px)*S.pegW;gy+=Math.floor(S.plate/S.px)*S.pegH}
+  if(gx<0||gy<0||gx>=S.W||gy>=S.H)return;
+  if(S.wand){
+    const i=gy*S.W+gx;if(S.grid[i]<0){toast("That spot is already empty.");return}
+    const[ix,iy]=cellToImg(gx,gy);S.erase.push({ix,iy,tol:S.tol});generate();return;
+  }
+  if(S.view!=="all")return;
   S.plate=Math.min(S.py-1,Math.floor(gy/S.pegH))*S.px+Math.min(S.px-1,Math.floor(gx/S.pegW));setView("plate");
 });
+$("wandBtn").addEventListener("click",()=>{S.wand=!S.wand;updateWandUi()});
+$("bgBtn").addEventListener("click",()=>{
+  const before=S.grid.filter(v=>v>=0).length;S.erase.push({bg:true,tol:S.tol});generate();
+  if(S.grid.filter(v=>v>=0).length===before){S.erase.pop();updateWandUi();toast("Nothing to erase — the picture’s corners are already empty.");return}
+  toast("Background erased from the picture’s corners. Use Undo or the similarity slider to adjust.");
+});
+$("undoErase").addEventListener("click",()=>{S.erase.pop();generate()});
+$("restoreErase").addEventListener("click",()=>{clearErase();generate();toast("All erased beads are back.")});
+$("tol").addEventListener("input",e=>{S.tol=+e.target.value;$("tolv").textContent=S.tol;
+  const last=S.erase.length?S.erase[S.erase.length-1]:null;
+  if(last){last.tol=S.tol;later()}});
 // picture input
 const drop=$("drop");
 drop.addEventListener("click",()=>$("file").click());
@@ -504,7 +618,7 @@ drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over
 drop.addEventListener("dragleave",()=>drop.classList.remove("over"));
 drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");loadFile(e.dataTransfer.files[0])});
 document.addEventListener("paste",e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it)loadFile(it.getAsFile())});
-let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,150)});
+let rz,lastW=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const w=$("stage").clientWidth;if(w!==lastW){lastW=w;render()}},150)});
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",render);
 
 // ---------- Crop ----------
@@ -598,7 +712,6 @@ $("cropCv").addEventListener("keydown",e=>{
 });
 $("cropLock").addEventListener("change",e=>{S.cropLock=e.target.checked;if(S.cropLock)CR.r=lockRect(CR.r);drawCrop()});
 $("cropBtn").addEventListener("click",openCrop);$("cropTop").addEventListener("click",openCrop);
-$("thumb").addEventListener("dblclick",e=>{e.stopPropagation();openCrop()});
 $("cropApply").addEventListener("click",()=>{S.crop=normCrop(CR.r);$("cropDlg").close();drawThumb();syncCropUi();generate()});
 $("cropWhole").addEventListener("click",()=>{CR.r=wholeRect($("cropLock").checked);drawCrop()});
 $("cropCancel").addEventListener("click",()=>$("cropDlg").close());
@@ -627,9 +740,7 @@ function plateCanvas(p,cell){
   x.fillStyle="#5A6474";x.font="12px Figtree, sans-serif";x.textAlign="center";x.textBaseline="middle";
   for(let i=0;i<pegW;i++)if(i===0||(i+1)%5===0)x.fillText(i+1,m+i*cell+cell/2,m/2);
   for(let j=0;j<pegH;j++)if(j===0||(j+1)%5===0)x.fillText(j+1,m/2,m+j*cell+cell/2);
-  x.strokeStyle="#CBD3DD";x.lineWidth=1;
-  for(let i=5;i<pegW;i+=5){x.beginPath();x.moveTo(m+i*cell,m);x.lineTo(m+i*cell,c.height);x.stroke()}
-  for(let j=5;j<pegH;j+=5){x.beginPath();x.moveTo(m,m+j*cell);x.lineTo(c.width,m+j*cell);x.stroke()}
+  drawGuides(x,m,m,cell,"#D8336B",2);
   return c;
 }
 function plateLabel(p){return `Plate ${p+1} (column ${p%S.px+1}, row ${Math.floor(p/S.px)+1})`}
@@ -648,6 +759,7 @@ function buildSheets(){
       drawCells(ox,0,0,W,H,ovCell,{ox:0,oy:0,codes:false});ox.strokeStyle="#2445C8";ox.lineWidth=2;
       for(let i=1;i<px;i++){ox.beginPath();ox.moveTo(i*pegW*ovCell,0);ox.lineTo(i*pegW*ovCell,o.height);ox.stroke()}
       for(let j=1;j<py;j++){ox.beginPath();ox.moveTo(0,j*pegH*ovCell);ox.lineTo(o.width,j*pegH*ovCell);ox.stroke()}
+      if(ovCell>=3)for(let j=0;j<py;j++)for(let i=0;i<px;i++)drawGuides(ox,i*pegW*ovCell,j*pegH*ovCell,ovCell,"#D8336B",1);
       x.drawImage(o,gap,y);}});
     blocks.push({h:legH,draw:(x,y)=>{
       x.font="15px Figtree, sans-serif";x.textBaseline="middle";x.textAlign="left";
