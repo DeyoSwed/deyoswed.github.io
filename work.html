@@ -57,21 +57,69 @@
     <div class="section-head" style="margin-bottom:1.5rem">
       <p class="eyebrow">Work</p>
       <h1 class="h-xl" style="max-width:16ch">What I have actually built</h1>
-      <p class="lede" style="max-width:56ch">The open-source projects, then the live dashboards.
-        Employer case studies are temporarily offline &mdash; see the note below.</p>
+      <p class="lede" style="max-width:56ch">My current role at Ahlsell, then personal and open-source
+        projects, then the live dashboards.</p>
     </div>
-    <div class="note" style="max-width:60ch">
-      <strong>On the employer case studies.</strong> The write-ups for my current role are down for
-      now while I get sign-off to publish project detail publicly. They will be back once that is
-      sorted, and I am glad to walk through any of it directly in the meantime. The open-source and
-      personal work below is unaffected.
+  </div>
+</section>
+<section class="tight" id="ahlsell">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Data Scientist &middot; Ahlsell &middot; 2023 &ndash; present</p>
+      <h2 class="h-lg">Current role</h2>
+      <p>Short summaries, without internal systems, customers or figures. I am glad to go into
+         more detail in conversation.</p>
+    </div>
+    <div class="grid grid-2">
+        <article class="card reveal">
+          <p class="eyebrow is-plain">LLM automation</p>
+          <h3 class="h-sm">Reading purchase orders automatically</h3>
+          <p class="muted small">A production service that turns customer purchase orders into structured orders, whatever form they arrive in: PDFs, scanned handwriting, Excel sheets or free text.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Azure OpenAI</span><span class="chip">Python</span><span class="chip">Kubernetes</span><span class="chip">API</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Customer and sales models</p>
+          <h3 class="h-sm">Scoring customers for the sales force</h3>
+          <p class="muted small">Share of wallet with follow-up leads, cross-sales propensity, customer onboarding, an ideal-customer score with a report built for sales, and churn and anomaly detection on purchase patterns. Model leads are delivered into the CRM.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Azure ML</span><span class="chip">Python</span><span class="chip">Databricks</span><span class="chip">Power BI</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Lead generation</p>
+          <h3 class="h-sm">From construction projects to sales leads</h3>
+          <p class="muted small">A pipeline that collects construction-project data and turns it into sales leads.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Python</span><span class="chip">Data collection</span><span class="chip">Databricks</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Marketing automation</p>
+          <h3 class="h-sm">Triggered flows, measured against a holdout</h3>
+          <p class="muted small">A framework for triggered customer flows: abandoned-cart reminders, repurchase reminders based on each customer's buying rhythm, and cross-sell flows. Each flow is measured against a holdout group.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Python</span><span class="chip">Databricks</span><span class="chip">dbt</span><span class="chip">Holdout testing</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Product data</p>
+          <h3 class="h-sm">First KPIs from the PIM system</h3>
+          <p class="muted small">Extracting, loading and transforming the heavily nested product data in the PIM system and building the first KPIs from it; finding gaps and outliers in the assortment.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Power BI</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Pricing and analytics</p>
+          <h3 class="h-sm">Pricing and basket analysis</h3>
+          <p class="muted small">Pricing analysis, shopping-cart analysis and Power BI reporting.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Power BI &amp; DAX</span><span class="chip">SQL</span><span class="chip">Python</span></div>
+        </article>
+        <article class="card reveal">
+          <p class="eyebrow is-plain">Platform</p>
+          <h3 class="h-sm">The machinery underneath</h3>
+          <p class="muted small">Databricks and dbt pipelines, Azure ML pipelines, deployment with Terraform and Kubernetes.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Databricks</span><span class="chip">dbt</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span></div>
+        </article>
     </div>
   </div>
 </section>
 <section class="tight"><div class="wrap">
     <article class="case reveal" id="congestion">
       <div class="case-aside">
-        <p class="eyebrow is-plain">Personal project &middot; open data</p>
+        <p class="eyebrow is-plain">Personal project &middot; open data &middot; 2026</p>
         <dl class="case-meta"><dt>Context</dt><dd>Personal project</dd><dt>Role</dt><dd>Sole author</dd><dt>Stack</dt><dd>Python, pandas, scikit-learn, Power BI</dd><dt>Data</dt><dd>V&auml;sttrafik open data</dd></dl>
       </div>
       <div class="case-body">
@@ -91,59 +139,69 @@
     </div>
     <div class="grid grid-2">
         <article class="card reveal">
+          <p class="eyebrow is-plain">2026</p>
           <h3 class="h-sm">Apartment-market gap analysis</h3>
           <p class="muted small">A pipeline that collects apartment listings from several brokers, reads housing-association annual reports with an LLM, and estimates a fair price for each flat from sold comparables, to score the gap against the asking price. Runs on a schedule on a Linux VM and sends alerts. Code private.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">LLM extraction</span><span class="chip">Linux</span></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023 &middot; revised 2026</p>
           <h3 class="h-sm">Customer churn &amp; retention in banking</h3>
           <p class="muted small">Which of 9,980 bank customers in France, Germany and Spain leave, and why? Statistical tests first, then models revisited in 2026 to predict exits directly: a random forest reaches ROC-AUC 0.86, and the riskiest 20% of customers hold 62% of those who leave.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Random forest</span><span class="chip">Statistics</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/UC2SAT102_KRISTOFER_DEYOUNG_V1.pdf">Read the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="link-arrow" href="https://github.com/DeyoSwed/Analytics-in-Banking-An-Examination-of-Customer-Churn-and-Retention-Rates" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023 &middot; revised 2026</p>
           <h3 class="h-sm">New York yellow-taxi demand</h3>
           <p class="muted small">Demand, peak hours and revenue across 10.9 million trips, including what a record blizzard does to the data. A two-variable linear regression beat polynomial and random-forest models (R² 0.98 on unseen trips). Revised in 2026 with a correction to the revenue figures, explained on GitHub.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Regression</span><span class="chip">Random forest</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/Kristofer_DeYoung_Analysis_of_NYC_taxi_service.pdf">Read the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="link-arrow" href="https://github.com/DeyoSwed/Analysis-report-NewYork-medallion-taxis" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023 &middot; follow-up 2026</p>
           <h3 class="h-sm">Do fundamentals predict stock performance?</h3>
           <p class="muted small">A 2023 study of 3,652 US companies: a random forest on accounting fundamentals picked the right one of five performance groups 35% of the time, against 20% by chance, and was best at spotting the weakest stocks. A 2026 follow-up asks whether FY2024 fundamentals predicted which S&amp;P 500 stocks fell in the 2025 sell-off. Market beta explained most of it; fundamentals added a little (adjusted R² 0.59 → 0.64).</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Event study</span><span class="chip">Finance</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/Kristofer_DeYoung_Economic_fundamentals_2023.pdf">Read the 2023 paper <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link-arrow" href="https://github.com/DeyoSwed/fundamentals-2025-selloff" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023 &middot; revised 2026</p>
           <h3 class="h-sm">Life expectancy in Sweden, Poland and Uganda</h3>
           <p class="muted small">A four-person group study of whether health spending buys longer lives, 2000–2015. Uganda gained 15.7 years of life expectancy while its health spending stayed near 5% of GDP. Life expectancy tracks income along a Preston curve more closely than it tracks health spending, and year-on-year changes show no link to either. Rechecked against a re-run of the analysis in 2026.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Statistics</span><span class="chip">Group project</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/Life_expectancy_Sweden_Poland_Uganda.pdf">Read the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link-arrow" href="https://github.com/DeyoSwed/life-expectancy-analysis" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023</p>
           <h3 class="h-sm">Garment factory productivity</h3>
           <p class="muted small">Production performance across departments and seasons, working through outliers, missing values and input errors to something a plant manager could act on.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">EDA</span><span class="chip">Data quality</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/Kristofer_DeYoung_Analysis_of_garment_factories_productivity.pdf">Read the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="link-arrow" href="https://github.com/DeyoSwed/Analysis-report-garment-factory-productivity" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2022</p>
           <h3 class="h-sm">Fake-news detection with BERT</h3>
           <p class="muted small">Group project on classifying article legitimacy. BERT performed best, but generalised poorly to unseen datasets — which turned out to be the more interesting finding.</p>
           <div class="chips"><span class="chip">NLP</span><span class="chip">BERT</span><span class="chip">Transformers</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/UC1ST1104_FakeNewsDetectives.pdf">Read the report <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023</p>
           <h3 class="h-sm">Modular imputer — strategy &amp; factory patterns</h3>
           <p class="muted small">A custom imputer where the imputation strategy (mean, mode, median) is swappable at runtime. An exercise in design patterns applied to something genuinely useful.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">Design patterns</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="portfolio/Imputer/OOP Guidance 10 - Portfolio BOTH Imputer and Factory v1.html">Walkthrough <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="link-arrow" href="https://github.com/DeyoSwed/Imputer-modular--mean-mod-and-median" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2022</p>
           <h3 class="h-sm">CPU scheduling simulator</h3>
           <p class="muted small">FIFO, shortest-job-first, priority and round-robin scheduling implemented side by side, so the trade-offs between average wait and context-switch overhead are visible rather than asserted.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Operating systems</span><span class="chip">Algorithms</span></div>
           <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:auto;padding-top:.7rem"><a class="link-arrow" href="https://github.com/DeyoSwed/Python-Simulation-Cpu-Scheduler/blob/main/CPU_scheduler_all.py" rel="noopener" target="_blank">Source <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a class="link-arrow" href="https://github.com/DeyoSwed/Python-Simulation-Cpu-Scheduler" rel="noopener" target="_blank">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2h4.5v4.5M13.5 2.5 7 9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </article>
         <article class="card reveal">
+          <p class="eyebrow is-plain">2023</p>
           <h3 class="h-sm">Bank prototype — object-oriented design</h3>
           <p class="muted small">A teaching prototype demonstrating encapsulation, inheritance, polymorphism and abstraction on a domain where getting the abstractions wrong is expensive.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">UML</span></div>
