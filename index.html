@@ -123,7 +123,7 @@
         <div class="pillar reveal">
           <span class="pillar-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 3.5v17h16" stroke-linecap="round"/><path d="M7 17.5 19.5 6.5" stroke-linecap="round"/><circle cx="8.6" cy="14.3" r="1.5" fill="currentColor" stroke="none"/><circle cx="12.8" cy="13.4" r="1.5" fill="currentColor" stroke="none"/><circle cx="16.4" cy="8.4" r="1.5" fill="currentColor" stroke="none"/></svg></span>
           <h3 class="h-sm">Reading the problem</h3>
-          <p>The part I am actually good at. Understanding a commercial process well enough to see where the value really sits — which is usually not where the brief says it is. When a data project stalls, what is missing is rarely a better model.</p>
+          <p>The part I am actually good at. Understanding a commercial process well enough to see where the value really sits — which is usually not where the brief says it is. Several projects I now own had been technically attempted and abandoned before I got them; what was missing was rarely a better model.</p>
         </div>
         <div class="pillar reveal">
           <span class="pillar-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.6"/><path d="M5 5.5v13c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-13M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span>
@@ -147,21 +147,21 @@
     <div class="grid grid-3">
         <article class="card reveal">
           <p class="eyebrow is-plain">LLM document automation &middot; in production</p>
-          <h3 class="h-sm">Reading incoming documents automatically</h3>
-          <p class="muted small">A production service that turns incoming customer documents into structured data. I took over the service and rebuilt it.</p>
-          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">Kubernetes</span></div>
+          <h3 class="h-sm">Reading purchase orders automatically</h3>
+          <p class="muted small">Customer purchase orders arrive as PDFs, scanned handwriting, Excel sheets and free text. I took over the service, rebuilt it and own it today; most of the code running now is mine, with a backend developer on parts of it. It turns them all into structured orders. It is a hybrid approach, combining deterministic, algorithmic rules with LLM extraction, and evaluation sets keep it accurate.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Azure OpenAI</span><span class="chip">Python</span><span class="chip">LiteLLM</span><span class="chip">Kubernetes</span><span class="chip">.NET API</span><span class="chip">Grafana</span></div>
         </article>
         <article class="card reveal">
-          <p class="eyebrow is-plain">AI assistants</p>
-          <h3 class="h-sm">Assistants in daily use</h3>
-          <p class="muted small">Context-aware assistants and chatbots that help colleagues work with content, code and data.</p>
-          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">Microsoft Teams</span></div>
+          <p class="eyebrow is-plain">Commercial flows framework</p>
+          <h3 class="h-sm">Measured against a holdout</h3>
+          <p class="muted small">A reusable framework for triggered customer flows, such as abandoned-cart reminders. Each flow is measured against a holdout group.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Python</span><span class="chip">Azure</span><span class="chip">dbt</span><span class="chip">Holdout testing</span></div>
         </article>
         <article class="card reveal">
-          <p class="eyebrow is-plain">Machine learning</p>
-          <h3 class="h-sm">Models in production</h3>
-          <p class="muted small">Machine-learning models that support sales and marketing, maintained and extended in production.</p>
-          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Azure ML</span><span class="chip">Python</span><span class="chip">Databricks</span></div>
+          <p class="eyebrow is-plain">ML pipelines</p>
+          <h3 class="h-sm">Keeping production models correct</h3>
+          <p class="muted small">Maintaining and extending the pipelines behind several customer scoring models as the data under them changes.</p>
+          <div class="chips" style="margin-top:auto;padding-top:.6rem"><span class="chip">Azure ML</span><span class="chip">MLOps</span><span class="chip">Databricks</span><span class="chip">Python</span></div>
         </article>
     </div>
     <p style="margin-top:2.5rem"><a class="link-arrow" href="work.html">Open-source and personal work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
