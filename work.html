@@ -114,27 +114,26 @@
     </div>
   </div>
 </section>
-<section class="tight"><div class="wrap">
-    <article class="case reveal" id="congestion">
+<section class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Open projects</p>
+      <h2 class="h-lg">Code and reports you can read</h2>
+      <p>Personal and academic projects, most of them open on GitHub with the written report
+         where there is one. They are studies rather than products, and they are here because
+         reading someone's code and their write-up tells you more than a skills list does.</p>
+    </div>
+    <article class="case reveal" id="congestion" style="margin-bottom:3rem">
       <div class="case-aside">
         <p class="eyebrow is-plain">Personal project &middot; open data &middot; 2026</p>
         <dl class="case-meta"><dt>Context</dt><dd>Personal project</dd><dt>Role</dt><dd>Sole author</dd><dt>Stack</dt><dd>Python, DuckDB, scikit-learn, Power BI</dd><dt>Data</dt><dd>V&auml;sttrafik real-time API, Feb&ndash;Apr 2026</dd></dl>
       </div>
       <div class="case-body">
         <h3 class="h-md">Where delay is created in a public transport network</h3>
-        <div class="prose"><h4>The question</h4><p>Operators know when a service is late. The harder question is <em>where</em> the delay is created: which stretches of the network, at which hours, consistently add minutes, rather than passing on lateness from further back.</p><h4>The approach</h4><ul><li>A collector polled every stop area in the network every 20 minutes for 74 days, with throttling, retries and de-duplication</li><li>Delay measured as what each segment <em>adds</em> between consecutive stops; missing values stay missing, and carried-forward values are flagged</li><li>Honest about the data: 96% of values are the operator&rsquo;s last estimate before the event, within 1.1&ndash;1.35 minutes of actual times, not measured arrivals</li><li>Peak hotspots must pass a t-test and be worse at peak in 8 of 11 weeks; K-means and DBSCAN group stops by their weekly pattern</li></ul><h4>What it found</h4><ul><li>Peak delay is stable from week to week (Spearman 0.80 over 9,164 segments). The X40 adds 5.4 minutes at peak between Nils Ericson Terminalen and B&auml;ckebolsmotet</li><li>Many apparent hotspots are the timetable: the same added delay at every hour. On 836 segments the timetable allows more time at peak, while actual run times match the evening&rsquo;s</li></ul><h4>See it</h4><p><a class="btn btn-primary" href="dashboards.html#vasttrafik">Open the live dashboard <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div>
+        <div class="prose"><h4>The question</h4><p>Operators know when a service is late. The harder question is <em>where</em> the delay is created: which stretches of the network, at which hours, consistently add minutes, rather than passing on lateness from further back.</p><h4>The approach</h4><ul><li>A collector polled every stop area in the network every 20 minutes for 74 days, with throttling, retries and de-duplication</li><li>Delay measured as what each segment <em>adds</em> between consecutive stops; missing values stay missing, and carried-forward values are flagged</li><li>Working around an API limit: actual times disappear about two minutes after each arrival or departure, which the documentation doesn&rsquo;t mention. I rebuilt the collection to follow whole journeys and keep the last estimate before each event. Where both exist, those estimates are off by 1.1&ndash;1.35 minutes on average</li><li>Peak hotspots must pass a t-test and be worse at peak in 8 of 11 weeks; K-means and DBSCAN group stops by their weekly pattern</li></ul><h4>What it found</h4><ul><li>Peak delay is stable from week to week (Spearman 0.80 over 9,164 segments). The X40 adds 5.4 minutes at peak between Nils Ericson Terminalen and B&auml;ckebolsmotet</li><li>Many apparent hotspots are the timetable: the same added delay at every hour. On 836 segments the timetable allows more time at peak, while actual run times match the evening&rsquo;s</li></ul><h4>See it</h4><p><a class="btn btn-primary" href="dashboards.html#vasttrafik">Open the live dashboard <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div>
         <p class="callout" style="margin-top:1.8rem">Much of what looked like congestion was the timetable.</p>
       </div>
-    </article></div></section>
-<section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Open projects</p>
-      <h2 class="h-lg">Code and reports you can read</h2>
-      <p>Personal and academic projects, almost all of them open on GitHub with the written report
-         where there is one. They are studies rather than products, and they are here because
-         reading someone's code and their write-up tells you more than a skills list does.</p>
-    </div>
+    </article>
     <div class="grid grid-2">
         <article class="card reveal">
           <p class="eyebrow is-plain">2026</p>

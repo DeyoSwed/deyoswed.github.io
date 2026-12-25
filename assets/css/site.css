@@ -155,7 +155,7 @@ p { text-wrap: pretty; }
 .prose h2 { margin: 2.4em 0 .6em; }
 .prose h3 { margin: 2em 0 .5em; }
 .prose h2:first-child, .prose h3:first-child { margin-top: 0; }
-.prose a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.prose a:not(.btn) { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .prose ul { margin: 1em 0; display: grid; gap: .45em; }
 .prose ul li { padding-left: 1.35em; position: relative; color: var(--ink-2); }
 .prose ul li::before {
