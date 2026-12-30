@@ -828,6 +828,7 @@ body.lb-open { overflow: hidden; }
 .video-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,12,9,.82), rgba(18,12,9,.3) 42%, rgba(18,12,9,0) 68%); pointer-events: none; }
 .video-hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(1.6rem, 4vw, 3rem); }
 .video-hero-text h1 { color: #fffaf4; margin: 0; }
+.video-place { margin: .9rem 0 0; max-width: 44ch; color: #f3e6da; font-size: 1rem; line-height: 1.45; }
 .video-hero-text .eyebrow { color: #f0d9c6; margin-bottom: .9rem; }
 .video-controls { position: absolute; z-index: 2; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1.6rem, 4vw, 3rem); display: flex; gap: .6rem; }
 .video-toggle { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: 0; color: #1b1512; background: rgba(255,250,244,.92); border: 0; border-radius: 999px; font: 500 .9rem/1 inherit; font-family: inherit; cursor: pointer; }
@@ -838,4 +839,4 @@ body.lb-open { overflow: hidden; }
 .video-toggle svg { width: 16px; height: 16px; }
 .video-toggle .i-pause, .video-toggle.is-playing .i-play { display: none; }
 .video-toggle.is-playing .i-pause { display: block; }
-@media (max-width: 620px) { .video-hero-text { bottom: 5.4rem; } .video-controls { left: 1.5rem; right: auto; bottom: 1.4rem; } }
+@media (max-width: 620px) { .video-hero { min-height: 520px; } .video-hero-text .eyebrow { display: none; } .video-hero-text { bottom: 5.4rem; } .video-controls { left: 1.5rem; right: auto; bottom: 1.4rem; } }
