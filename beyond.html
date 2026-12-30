@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond work — Kristofer DeYoung</title>
-<meta name="description" content="Outside work: Cuban salsa, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
+<meta name="description" content="Outside work: dancing, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
 <link rel="canonical" href="https://www.kristoferdeyoung.com/beyond.html">
 <meta name="author" content="Kristofer DeYoung">
 <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kristofer DeYoung">
 <meta property="og:title" content="Beyond work — Kristofer DeYoung">
-<meta property="og:description" content="Outside work: Cuban salsa, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
+<meta property="og:description" content="Outside work: dancing, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
 <meta property="og:url" content="https://www.kristoferdeyoung.com/beyond.html">
 <meta property="og:image" content="https://www.kristoferdeyoung.com/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Beyond work — Kristofer DeYoung">
-<meta name="twitter:description" content="Outside work: Cuban salsa, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
+<meta name="twitter:description" content="Outside work: dancing, boats, flying, markets, travel and home automation — the interests behind Kristofer DeYoung's professional work.">
 <meta name="twitter:image" content="https://www.kristoferdeyoung.com/assets/img/og-cover.jpg">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -52,11 +52,23 @@
 </header>
 <main id="main">
 
+<section class="video-hero" aria-label="Beyond work">
+  <video id="hero-video" poster="assets/img/sunset-dance.jpg" width="1280" height="720"
+         muted loop playsinline preload="none" aria-label="Kristofer dancing on a rocky hilltop above the water at sunset, filmed by drone">
+    <source src="assets/video/sunset-dance.mp4" type="video/mp4">
+  </video>
+  <div class="wrap video-hero-text">
+    <p class="eyebrow">Beyond work</p>
+    <h1 class="h-xl" style="max-width:15ch">Things I keep going back to</h1>
+  </div>
+  <button class="video-toggle" type="button" id="hero-toggle" aria-label="Play video">
+    <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+    <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+  </button>
+</section>
 <section class="tight">
   <div class="wrap">
-    <div class="section-head" style="max-width:60ch">
-      <p class="eyebrow">Beyond work</p>
-      <h1 class="h-xl" style="max-width:15ch">Things I keep going back to</h1>
+    <div class="section-head" style="max-width:60ch;margin-bottom:0">
       <p class="lede" style="max-width:56ch">Everything here took an embarrassing number of failed
         attempts before it became enjoyable, which is the only thing they really have in common.
         I include them because how someone approaches getting bad at something in public is
@@ -177,6 +189,16 @@
     </div>
   </div>
 </footer>
+<script>
+/* Hero video: plays by itself, unless the visitor prefers less motion or is saving data. */
+(function(){var v=document.getElementById("hero-video"),b=document.getElementById("hero-toggle");if(!v||!b)return;
+function s(){var p=!v.paused;b.classList.toggle("is-playing",p);b.setAttribute("aria-label",p?"Pause video":"Play video");}
+v.addEventListener("play",s);v.addEventListener("pause",s);
+function go(){var r=v.play();if(r&&r.catch)r.catch(s);}
+b.addEventListener("click",function(){v.paused?go():v.pause();});
+var c=navigator.connection;v.muted=true;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))go();})();
+</script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>
