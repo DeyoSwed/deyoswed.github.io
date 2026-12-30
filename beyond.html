@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230">
 
 </head>
 <body>
@@ -55,16 +55,22 @@
 <section class="video-hero" aria-label="Beyond work">
   <video id="hero-video" poster="assets/img/sunset-dance.jpg" width="1280" height="720"
          muted loop playsinline preload="none" aria-label="Kristofer dancing on a rocky hilltop above the water at sunset, filmed by drone">
-    <source src="assets/video/sunset-dance.mp4" type="video/mp4">
+    <source src="assets/video/sunset-dance-sound.mp4" type="video/mp4">
   </video>
   <div class="wrap video-hero-text">
     <p class="eyebrow">Beyond work</p>
     <h1 class="h-xl" style="max-width:15ch">Things I keep going back to</h1>
   </div>
+  <div class="video-controls">
+  <button class="video-toggle video-sound" type="button" id="hero-sound" aria-pressed="false">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4H5l3.5 3V3L5 6z" fill="currentColor"/><path class="i-waves" d="M10.8 5.8a3 3 0 0 1 0 4.4M12.6 4a5.6 5.6 0 0 1 0 8"/><path class="i-mute" d="m11 6.2 3.6 3.6m0-3.6L11 9.8"/></svg>
+    <span>Sound</span>
+  </button>
   <button class="video-toggle" type="button" id="hero-toggle" aria-label="Play video">
     <svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
     <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
   </button>
+  </div>
 </section>
 <section class="tight">
   <div class="wrap">
@@ -196,6 +202,8 @@ function s(){var p=!v.paused;b.classList.toggle("is-playing",p);b.setAttribute("
 v.addEventListener("play",s);v.addEventListener("pause",s);
 function go(){var r=v.play();if(r&&r.catch)r.catch(s);}
 b.addEventListener("click",function(){v.paused?go():v.pause();});
+var m=document.getElementById("hero-sound");
+m.addEventListener("click",function(){v.muted=!v.muted;m.classList.toggle("is-on",!v.muted);m.setAttribute("aria-pressed",String(!v.muted));if(!v.muted&&v.paused)go();});
 var c=navigator.connection;v.muted=true;
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData))go();})();
 </script>
